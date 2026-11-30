@@ -106,7 +106,7 @@
                <children>
                   <VBox alignment="BOTTOM_LEFT" maxHeight="1.7976931348623157E308" HBox.hgrow="ALWAYS">
                      <children>
-                        <Label fx:id="label_header_super" styleClass="eyebrow" text="HEADER SUPER" />
+                        <Label fx:id="label_header_super" styleClass="eyebrow" text="NEW ITEM" />
                         <Label fx:id="label_header_main" styleClass="page-title" text="Add Food" />
                      </children>
                   </VBox>
@@ -126,7 +126,7 @@
                         <VBox prefHeight="33.0" prefWidth="43.0" HBox.hgrow="ALWAYS">
                            <children>
                               <Label text="Name" />
-                              <TextField fx:id="nameField" styleClass="search-bar" />
+                              <TextField fx:id="nameField" styleClass="search-bar" promptText="e.g. Milk"/>
                            </children>
                         </VBox>
                         <VBox alignment="CENTER" prefHeight="52.0">
@@ -141,7 +141,7 @@
                         <VBox prefHeight="33.0" prefWidth="43.0" HBox.hgrow="ALWAYS">
                            <children>
                               <Label text="Quantity" />
-                              <TextField fx:id="quantityField" styleClass="search-bar" />
+                              <TextField fx:id="quantityField" styleClass="search-bar" promptText="e.g. 2"/>
                            </children>
                         </VBox>
                         <VBox alignment="CENTER" prefHeight="52.0">
@@ -167,7 +167,7 @@
                         <VBox prefHeight="33.0" prefWidth="43.0" HBox.hgrow="ALWAYS">
                            <children>
                               <Label text="Notes" />
-                              <TextField fx:id="notesField" styleClass="search-bar" />
+                              <TextField fx:id="notesField" styleClass="search-bar" promptText="Optional"/>
                            </children>
                         </VBox>
                      </children>
