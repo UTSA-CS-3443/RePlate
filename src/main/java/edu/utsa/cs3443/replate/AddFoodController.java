@@ -83,6 +83,11 @@ public class AddFoodController extends Controller {
             return false;
         }
 
+        if (quantity <= 0) {
+            showError("Quantity must be more than 0.");
+            return false;
+        }
+
         if (unit == null || unit.isBlank()) {
             showError("Please pick a unit.");
             return false;
