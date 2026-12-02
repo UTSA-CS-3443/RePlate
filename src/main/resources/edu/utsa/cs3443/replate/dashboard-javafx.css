@@ -497,6 +497,38 @@
     -fx-padding: 5px 10px;
 }
 
+.category-filter-inactive:hover {
+    -fx-background-color: #DDEBDD;
+    -fx-text-fill: #2F6B45;
+    -fx-cursor: hand;
+}
+
+.category-filter-active:hover {
+    -fx-background-color: #245738;
+    -fx-cursor: hand;
+}
+
+/* Best before date sorting button */
+
+.sort-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #2F6B45;
+    -fx-font-family: "System";
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5px;
+    -fx-padding: 0 4px;
+    -fx-cursor: hand;
+}
+
+.sort-button:hover {
+    -fx-background-color: #DDEBDD;
+}
+
+.sort-button:pressed {
+    -fx-background-color: #C9E37C;
+}
+
 /* Pantry table */
 .inventory-table {
     -fx-background-color: #FFFFFF;
@@ -544,6 +576,18 @@
     -fx-text-fill: #36563D;
     -fx-font-size: 12px;
     -fx-font-weight: bold;
+}
+
+/* Expired food badge */
+.expiration-badge.expired {
+    -fx-background-color: #F4DDD8;
+    -fx-text-fill: #A94836;
+}
+
+/* Expiring soon food badge */
+.expiration-badge.expiring-soon {
+    -fx-background-color: #FFF0C2;
+    -fx-text-fill: #947000;
 }
 
 /* Action button */

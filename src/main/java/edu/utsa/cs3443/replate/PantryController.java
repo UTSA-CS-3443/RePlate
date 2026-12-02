@@ -4,12 +4,12 @@ import edu.utsa.cs3443.replate.model.Food;
 import edu.utsa.cs3443.replate.model.PantryManager;
 
 import javafx.collections.ObservableList;
-import javafx.collections.ListChangeListener;
 import javafx.collections.transformation.FilteredList;
+import java.util.Comparator;
+
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.control.*;
 
@@ -19,6 +19,8 @@ public class PantryController extends Controller{
     private PantryManager pm;
     private ObservableList<Food> masterPantry;
     private FilteredList<Food> filteredPantry;
+    private SortedList<Food> sortedPantry;
+    private boolean sortAscending = true;
     private String selectedCategory = "All";
 
     @FXML
@@ -26,6 +28,30 @@ public class PantryController extends Controller{
 
     @FXML
     private TextField searchBar;
+
+    @FXML
+    private Button allButton;
+
+    @FXML
+    private Button veggiesButton;
+
+    @FXML
+    private Button dairyButton;
+
+    @FXML
+    private Button proteinButton;
+
+    @FXML
+    private Button fruitButton;
+
+    @FXML
+    private Button grainsButton;
+
+    @FXML
+    private Button miscButton;
+
+    @FXML
+    private Button sortDateButton;
 
 
 
@@ -41,7 +67,10 @@ public class PantryController extends Controller{
         filteredPantry = new FilteredList<>(
                 masterPantry, food -> true);
 
-        pantryList.setItems(filteredPantry);
+        sortedPantry = new SortedList<>(filteredPantry);
+
+        pantryList.setItems(sortedPantry);
+        updateFilterHighlight(allButton);
 
         pantryList.setCellFactory(listView -> new ListCell<Food>() {
 
@@ -155,38 +184,84 @@ public class PantryController extends Controller{
     }
 
     @FXML
+    public void onSortDateClick() {
+        if (sortAscending) {
+            sortedPantry.setComparator(Comparator.comparing(Food::getExpireDate));
+            sortDateButton.setText("↑");
+        }
+        else {
+            sortedPantry.setComparator(Comparator.comparing(Food::getExpireDate).reversed());
+            sortDateButton.setText("↓");
+        }
+
+        sortAscending = !sortAscending;
+    }
+
+    @FXML
     public void onAllFilterClick() {
         selectedCategory = "All";
+        updateFilterHighlight(allButton);
         applyFilters();
     }
 
     @FXML public void onVeggieFilterClick() {
         selectedCategory = "Vegetable";
+        updateFilterHighlight(veggiesButton);
         applyFilters();
     }
 
     @FXML public void onDairyFilterClick() {
         selectedCategory = "Dairy";
+        updateFilterHighlight(dairyButton);
         applyFilters();
     }
 
     @FXML public void onProteinFilterClick() {
         selectedCategory = "Protein";
+        updateFilterHighlight(proteinButton);
         applyFilters();
     }
 
     @FXML public void onFruitFilterClick() {
         selectedCategory = "Fruit";
+        updateFilterHighlight(fruitButton);
         applyFilters();
     }
 
     @FXML public void onGrainsFilterClick() {
         selectedCategory = "Grains";
+        updateFilterHighlight(grainsButton);
         applyFilters();
     }
 
     @FXML public void onMiscFilterClick() {
         selectedCategory = "Misc";
+        updateFilterHighlight(miscButton);
         applyFilters();
+    }
+
+    private void updateFilterHighlight(Button selectedButton) {
+        Button[] filterButtons = {
+                allButton,
+                veggiesButton,
+                dairyButton,
+                proteinButton,
+                fruitButton,
+                grainsButton,
+                miscButton
+        };
+
+        for (Button button : filterButtons) {
+            button.getStyleClass().removeAll(
+                    "category-filter-active",
+                    "category-filter-inactive");
+
+            if (button == selectedButton) {
+                button.getStyleClass().add("category-filter-active");
+            }
+            else {
+                button.getStyleClass().add("category-filter-inactive");
+            }
+        }
     }
 }

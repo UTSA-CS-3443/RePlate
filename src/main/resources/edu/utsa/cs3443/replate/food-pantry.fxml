@@ -140,7 +140,20 @@
 
                         <Label maxWidth="180" minWidth="180" prefWidth="180" text="QUANTITY" />
 
-                        <Label maxWidth="130" minWidth="130" prefWidth="130" text="BEST BEFORE" />
+                        <HBox alignment="CENTER_LEFT" spacing="5"
+                               maxWidth="130" minWidth="130" prefWidth="130">
+
+                        <children>
+                           <Label text="BEST BEFORE" />
+
+                           <Button fx:id="sortDateButton"
+                                   mnemonicParsing="false"
+                                   onAction="#onSortDateClick"
+                                   styleClass="sort-button"
+                                   text="↕" />
+                        </children>
+
+                     </HBox>
 
                         <Region maxWidth="75" minWidth="75" prefWidth="75" />
                      </children>

@@ -35,6 +35,15 @@ public class FoodCellController {
                 food.getExpireDate().toString()
         );
 
+        expireLabel.getStyleClass().removeAll("expired", "expiring-soon");
+
+        if (food.isExpired()) {
+            expireLabel.getStyleClass().add("expired");
+        }
+        else if (food.isExpiringSoon()) {
+            expireLabel.getStyleClass().add("expiring-soon");
+        }
+
         categoryIcon.setImage(
                 getCategoryIcon(food.getCategory())
         );
