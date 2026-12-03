@@ -20,6 +20,7 @@ public class UpdateFoodController extends Controller{
     @FXML private TextField nameField;
     @FXML private TextField quantityField;
     @FXML private Label label_header_main;
+    @FXML private Label label_header_super;
     @FXML private ComboBox<String> categoryBox;
     @FXML private ComboBox<String> unitBox;
     @FXML private TextField notesField;
@@ -36,6 +37,7 @@ public class UpdateFoodController extends Controller{
                 "Vegetable", "Fruit", "Dairy", "Meat", "Grain", "Bakery", "Pantry");
         unitBox.getItems().addAll(
                 "each", "unit", "cup", "bunch", "bag", "package", "bottle", "g", "oz", "lb");
+
     }
 
     /**
@@ -61,6 +63,7 @@ public class UpdateFoodController extends Controller{
         notesField.setText(food.getNotes() == null ? "" : food.getNotes());
         label_header_main.setText(food.getName());
         expireDatePicker.setValue(food.getExpireDate());
+        label_header_super.setText(selectedFood.getCategory());
     }
 
     /**

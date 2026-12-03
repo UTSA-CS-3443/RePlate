@@ -26,7 +26,20 @@ public class PantryController extends Controller{
 
     @FXML
     private TextField searchBar;
-
+    @FXML
+    private Button allButton;
+    @FXML
+    private Button veggiesButton;
+    @FXML
+    private Button dairyButton;
+    @FXML
+    private Button proteinButton;
+    @FXML
+    private Button fruitButton;
+    @FXML
+    private Button grainsButton;
+    @FXML
+    private Button miscButton;
 
 
     public PantryController(){
@@ -156,37 +169,66 @@ public class PantryController extends Controller{
 
     @FXML
     public void onAllFilterClick() {
+        updateFilterButtonStyles(allButton);
         selectedCategory = "All";
         applyFilters();
     }
 
     @FXML public void onVeggieFilterClick() {
+        updateFilterButtonStyles(veggiesButton);
         selectedCategory = "Vegetable";
         applyFilters();
     }
 
     @FXML public void onDairyFilterClick() {
+        updateFilterButtonStyles(dairyButton);
         selectedCategory = "Dairy";
         applyFilters();
     }
 
     @FXML public void onProteinFilterClick() {
+        updateFilterButtonStyles(proteinButton);
         selectedCategory = "Protein";
         applyFilters();
     }
 
     @FXML public void onFruitFilterClick() {
+        updateFilterButtonStyles(fruitButton);
         selectedCategory = "Fruit";
         applyFilters();
     }
 
     @FXML public void onGrainsFilterClick() {
+        updateFilterButtonStyles(grainsButton);
         selectedCategory = "Grains";
         applyFilters();
     }
 
     @FXML public void onMiscFilterClick() {
+        updateFilterButtonStyles(miscButton);
         selectedCategory = "Misc";
         applyFilters();
+    }
+
+    private void updateFilterButtonStyles(Button activeButton) {
+        Button[] buttons = {
+            allButton,
+            veggiesButton,
+            dairyButton,
+            proteinButton,
+            fruitButton,
+            grainsButton,
+            miscButton
+        };
+
+        for (Button button : buttons) {
+            button.getStyleClass().removeAll("category-filter-active", "category-filter-inactive");
+
+            if (button == activeButton) {
+                button.getStyleClass().add("category-filter-active");
+            } else {
+                button.getStyleClass().add("category-filter-inactive");
+            }
+        }
     }
 }

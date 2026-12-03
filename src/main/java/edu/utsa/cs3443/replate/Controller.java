@@ -8,7 +8,6 @@ public class Controller implements SceneAware {
     public void setSceneManager(SceneManager sceneManager) {
         this.sceneManager = sceneManager;
     }
-
     public void openDashboardScene() {
         sceneManager.switchScene("dashboard");
     }

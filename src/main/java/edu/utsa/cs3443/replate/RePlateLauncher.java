@@ -25,6 +25,9 @@ public class RePlateLauncher extends Application {
             System.out.println(sceneManager.getMap());
 
             stage.setTitle("RePlate");
+            stage.setMinWidth(960);
+            stage.setMinHeight(540);
+//            stage.setResizable(false);
             stage.show();
         } catch (Exception e) {
             e.printStackTrace();
