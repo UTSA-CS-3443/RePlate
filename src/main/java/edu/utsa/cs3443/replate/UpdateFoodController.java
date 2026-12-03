@@ -6,6 +6,12 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import java.util.Optional;
 
+/**
+ * Controller for the Edit Food screen. Shows a selected food's info and
+ * lets the user update or remove it.
+ *
+ * @author Rudy
+ */
 public class UpdateFoodController extends Controller{
 
     private PantryManager pantryManager;
@@ -19,6 +25,10 @@ public class UpdateFoodController extends Controller{
     @FXML private TextField notesField;
     @FXML private DatePicker expireDatePicker;
 
+    /**
+     * Runs after the FXML loads. Gets the shared pantry and fills the
+     * category and unit dropdowns.
+     */
     @FXML
     public void initialize() {
         pantryManager = PantryManager.getInstance();
@@ -28,10 +38,20 @@ public class UpdateFoodController extends Controller{
                 "each", "unit", "cup", "bunch", "bag", "package", "bottle", "g", "oz", "lb");
     }
 
+    /**
+     * Sets the pantry manager this screen updates.
+     *
+     * @param pantryManager the pantry manager to use
+     */
     public void setPantryManager(PantryManager pantryManager) {
         this.pantryManager = pantryManager;
     }
 
+    /**
+     * Fills the form with the given food's info so it can be edited.
+     *
+     * @param food the food to edit
+     */
     public void setSelectedFood(Food food) {
         selectedFood = food;
         nameField.setText(food.getName());
@@ -43,6 +63,9 @@ public class UpdateFoodController extends Controller{
         expireDatePicker.setValue(food.getExpireDate());
     }
 
+    /**
+     * Saves the changes to the selected food and goes back to the pantry.
+     */
     @FXML
     public void updateFood() {
         selectedFood.setName(nameField.getText());
@@ -56,6 +79,10 @@ public class UpdateFoodController extends Controller{
         openPantryScene();
     }
 
+    /**
+     * Asks the user to confirm, then deletes the selected food and goes
+     * back to the pantry.
+     */
     @FXML
     public void onRemoveClick() {
         Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
@@ -67,6 +94,9 @@ public class UpdateFoodController extends Controller{
         }
     }
 
+    /**
+     * Goes back to the pantry without saving any changes.
+     */
     @FXML
     public void onCancelClick() {
         openPantryScene();
