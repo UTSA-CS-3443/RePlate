@@ -9,6 +9,9 @@ import javafx.scene.image.ImageView;
 import java.util.Optional;
 import java.util.function.Consumer;
 
+/**
+ * Controls an individual pantry food row, displaying food details and handling edit and delete actions.
+ */
 public class FoodCellController {
 
     @FXML private ImageView categoryIcon;
@@ -22,6 +25,10 @@ public class FoodCellController {
     private Food food;
     private Consumer<Food> editAction;
 
+    /**
+     * Populates the row with the supplied food item's name, quantity, expiration date, category icon, and action icons.
+     * @param food the food value
+     */
     public void setFood(Food food) {
         this.food = food;
 
@@ -43,6 +50,11 @@ public class FoodCellController {
         setButtonIcon(deleteButton, "/images/trash_icon.png");
     }
 
+    /**
+     * Loads an image and assigns it as the graphic for the specified button.
+     * @param button the button value
+     * @param path the path value
+     */
     private void setButtonIcon(Button button, String path) {
         ImageView icon = new ImageView(
                 new Image(getClass().getResource(path).toExternalForm())
@@ -55,6 +67,11 @@ public class FoodCellController {
         button.setGraphic(icon);
     }
 
+    /**
+     * Loads the image associated with a food category.
+     * @param category the category value
+     * @return the getCategoryIcon result
+     */
     private Image getCategoryIcon(String category) {
         String path;
 
@@ -86,10 +103,17 @@ public class FoodCellController {
         );
     }
 
+    /**
+     * Sets the callback to invoke when the row's edit button is clicked.
+     * @param editAction the editAction value
+     */
     public void setEditAction(Consumer<Food> editAction) {
         this.editAction = editAction;
     }
 
+    /**
+     * Invokes the configured edit callback for the current food item, if one is available.
+     */
     @FXML
     private void onEditClick() {
 
@@ -98,6 +122,9 @@ public class FoodCellController {
         }
     }
 
+    /**
+     * Prompts for confirmation and deletes the current food item from the pantry if confirmed.
+     */
     @FXML
     private void onDeleteClick() {
 

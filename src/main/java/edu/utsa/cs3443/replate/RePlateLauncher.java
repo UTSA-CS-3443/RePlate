@@ -8,8 +8,15 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+/**
+ * JavaFX application entry point that creates the scene manager, registers the application's screens, and displays the dashboard.
+ */
 public class RePlateLauncher extends Application {
 
+    /**
+     * Creates and registers the application scenes, selects the dashboard as the initial screen, and displays the primary stage.
+     * @param stage the stage value
+     */
     @Override
     public void start(Stage stage) throws IOException {
         try {

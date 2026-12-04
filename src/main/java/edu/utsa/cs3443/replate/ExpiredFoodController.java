@@ -14,6 +14,9 @@ import javafx.scene.text.Text;
 import java.io.IOException;
 import java.util.HashSet;
 
+/**
+ * Controls the expired-food screen, including the expired-item list and bulk-selection and removal actions.
+ */
 public class ExpiredFoodController extends Controller{
 
     private PantryManager pm;
@@ -30,6 +33,9 @@ public class ExpiredFoodController extends Controller{
 
     private final ObservableSet<Food> selectedFoods = FXCollections.observableSet(new HashSet<>());
 
+    /**
+     * Loads the pantry's expired foods, configures the list cells, and initializes the item count and selection behavior.
+     */
     @FXML
     public void initialize() {
         pm = PantryManager.getInstance();
@@ -76,6 +82,11 @@ public class ExpiredFoodController extends Controller{
             }
 
 
+            /**
+             * Updates an expired-food list cell and synchronizes its checkbox with the current selection set.
+             * @param food the food value
+             * @param empty the empty value
+             */
             @Override
             protected void updateItem(Food food, boolean empty) {
                 super.updateItem(food, empty);
@@ -103,6 +114,9 @@ public class ExpiredFoodController extends Controller{
         System.out.println("ExpireFood Controller");
     }
 
+    /**
+     * Refreshes the expired-food filter, removes no-longer-expired items from the selection, and updates the list and item count.
+     */
     public void refreshExpiredFoods() {
 
         expiredFoods.setPredicate(food -> food.isExpired());
@@ -118,6 +132,9 @@ public class ExpiredFoodController extends Controller{
         updateSelectAllCheckBox();
     }
 
+    /**
+     * Prompts for confirmation and removes all currently selected expired foods from the pantry.
+     */
     @FXML
     private void onRemoveExpiredFood() {
         if (selectedFoods.isEmpty()) {
@@ -149,6 +166,9 @@ public class ExpiredFoodController extends Controller{
         updateSelectAllCheckBox();
     }
 
+    /**
+     * Updates the select-all checkbox to reflect whether every displayed expired food is selected.
+     */
     private void updateSelectAllCheckBox() {
 
         boolean allSelected =
@@ -158,6 +178,9 @@ public class ExpiredFoodController extends Controller{
         selectAllCheckBox.setSelected(allSelected);
     }
 
+    /**
+     * Selects all displayed expired foods or clears the selection based on the select-all checkbox.
+     */
     @FXML
     private void onSelectAllClick() {
 

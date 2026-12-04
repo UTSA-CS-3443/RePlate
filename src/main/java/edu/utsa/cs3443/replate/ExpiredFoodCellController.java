@@ -11,6 +11,9 @@ import javafx.scene.image.ImageView;
 import java.time.format.DateTimeFormatter;
 import java.util.function.BiConsumer;
 
+/**
+ * Controls an individual expired-food row, displaying its details and reporting checkbox selection changes.
+ */
 public class ExpiredFoodCellController {
 
     @FXML private CheckBox selectCheckBox;
@@ -22,10 +25,18 @@ public class ExpiredFoodCellController {
     private Food food;
     private BiConsumer<Food, Boolean> selectionAction;
 
+    /**
+     * Sets the callback invoked when the food row's selection checkbox changes.
+     * @param BiConsumer<Food the BiConsumer<Food value
+     * @param selectionAction the selectionAction value
+     */
     public void setSelectionAction(BiConsumer<Food, Boolean> selectionAction) {
         this.selectionAction = selectionAction;
     }
 
+    /**
+     * Connects the selection checkbox to the configured selection callback.
+     */
     @FXML
     private void initialize() {
         selectCheckBox.setOnAction(event -> {
@@ -33,10 +44,18 @@ public class ExpiredFoodCellController {
         });
     }
 
+    /**
+     * Sets whether this row's checkbox is selected.
+     * @param selected the selected value
+     */
     public void setSelected(boolean selected) {
         selectCheckBox.setSelected(selected);
     }
 
+    /**
+     * Populates the row with the supplied food item's name, category icon, quantity, and expiration date.
+     * @param food the food value
+     */
     public void setFood(Food food) {
         this.food = food;
 
@@ -64,6 +83,11 @@ public class ExpiredFoodCellController {
         System.out.println("Displaying expired food: " + food.getName());
     }
 
+    /**
+     * Loads the image associated with a food category.
+     * @param category the category value
+     * @return the getCategoryIcon result
+     */
     private Image getCategoryIcon(String category) {
         String path;
 

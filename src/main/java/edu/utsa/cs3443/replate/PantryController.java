@@ -15,6 +15,9 @@ import javafx.scene.control.*;
 
 import java.io.IOException;
 
+/**
+ * Controls the pantry screen, displaying food items and applying text-search and category filters.
+ */
 public class PantryController extends Controller{
     private PantryManager pm;
     private ObservableList<Food> masterPantry;
@@ -42,10 +45,16 @@ public class PantryController extends Controller{
     private Button miscButton;
 
 
+    /**
+     * Creates a pantry screen controller.
+     */
     public PantryController(){
         System.out.println("PantryController Instantiated");
     }
 
+    /**
+     * Loads the shared pantry data, configures the filtered list, and creates the reusable food-row cells.
+     */
     @FXML
     public void initialize() {
         pm = PantryManager.getInstance();
@@ -75,6 +84,11 @@ public class PantryController extends Controller{
                 }
             }
 
+            /**
+             * Updates a pantry list cell with the supplied food item, or clears the cell when it is empty.
+             * @param food the food value
+             * @param empty the empty value
+             */
             @Override
             protected void updateItem(Food food, boolean empty) {
 
@@ -95,11 +109,18 @@ public class PantryController extends Controller{
         });
     }
 
+    /**
+     * Opens the edit screen for the specified food item.
+     * @param food the food value
+     */
     private void openEditFood(Food food) {
         System.out.println("Editing: " + food.getName());
         openEditScene(food);
     }
 
+    /**
+     * Applies the current search text and selected category to the pantry list.
+     */
     private void applyFilters() {
         String searchText = searchBar.getText().trim().toLowerCase();
 
@@ -162,11 +183,17 @@ public class PantryController extends Controller{
         });
     }
 
+    /**
+     * Applies the search text currently entered in the search field.
+     */
     @FXML
     public void onSearchClick() {
         applyFilters();
     }
 
+    /**
+     * Selects the All category filter and refreshes the pantry list.
+     */
     @FXML
     public void onAllFilterClick() {
         updateFilterButtonStyles(allButton);
@@ -174,42 +201,64 @@ public class PantryController extends Controller{
         applyFilters();
     }
 
+    /**
+     * Selects the Vegetable category filter and refreshes the pantry list.
+     */
     @FXML public void onVeggieFilterClick() {
         updateFilterButtonStyles(veggiesButton);
         selectedCategory = "Vegetable";
         applyFilters();
     }
 
+    /**
+     * Selects the Dairy category filter and refreshes the pantry list.
+     */
     @FXML public void onDairyFilterClick() {
         updateFilterButtonStyles(dairyButton);
         selectedCategory = "Dairy";
         applyFilters();
     }
 
+    /**
+     * Selects the Protein category filter and refreshes the pantry list.
+     */
     @FXML public void onProteinFilterClick() {
         updateFilterButtonStyles(proteinButton);
         selectedCategory = "Protein";
         applyFilters();
     }
 
+    /**
+     * Selects the Fruit category filter and refreshes the pantry list.
+     */
     @FXML public void onFruitFilterClick() {
         updateFilterButtonStyles(fruitButton);
         selectedCategory = "Fruit";
         applyFilters();
     }
 
+    /**
+     * Selects the Grains category filter and refreshes the pantry list.
+     */
     @FXML public void onGrainsFilterClick() {
         updateFilterButtonStyles(grainsButton);
         selectedCategory = "Grains";
         applyFilters();
     }
 
+    /**
+     * Selects the Misc category filter and refreshes the pantry list.
+     */
     @FXML public void onMiscFilterClick() {
         updateFilterButtonStyles(miscButton);
         selectedCategory = "Misc";
         applyFilters();
     }
 
+    /**
+     * Updates the filter-button styles so that only the supplied button appears active.
+     * @param activeButton the activeButton value
+     */
     private void updateFilterButtonStyles(Button activeButton) {
         Button[] buttons = {
             allButton,
