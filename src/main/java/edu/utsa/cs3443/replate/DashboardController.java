@@ -41,7 +41,7 @@ public class DashboardController extends Controller {
         label_header_super.setText(today.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.US) + ", " + today.getMonth().getDisplayName(TextStyle.FULL, Locale.US) + " " + today.getDayOfMonth());
 
         FilteredList<Food> expiring = new FilteredList<>(pm.getFoodPantryList(),
-                food -> food.getExpireDate() != null && food.getExpireDate().isBefore(today) && !food.getExpireDate().isAfter(weekFromNow));
+                food -> food.getExpireDate() != null && food.getExpireDate().isBefore(today) || !food.getExpireDate().isAfter(weekFromNow));
 
         expiringList.setItems(new SortedList<>(expiring,
                 Comparator.comparing(Food::getExpireDate)));
