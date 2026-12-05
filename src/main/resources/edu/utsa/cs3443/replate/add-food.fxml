@@ -34,17 +34,18 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<HBox fx:id="main_container" prefHeight="480.0" prefWidth="790.0" stylesheets="@dashboard-javafx.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.replate.AddFoodController">
+<HBox fx:id="main_container" prefHeight="540.0" prefWidth="960.0" stylesheets="@dashboard-javafx.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.replate.AddFoodController">
    <children>
       <VBox fx:id="sidebar" alignment="TOP_CENTER" prefHeight="480.0" spacing="10.0" styleClass="sidebar" HBox.hgrow="SOMETIMES">
          <children>
@@ -56,7 +57,7 @@
                   <Insets />
                </VBox.margin>
             </ImageView>
-            <Button fx:id="button_sidebar_dash" mnemonicParsing="false" styleClass="navigation-item" text="Dashboard" onAction="#openDashboardScene">
+            <Button fx:id="button_sidebar_dash" mnemonicParsing="false" onAction="#openDashboardScene" styleClass="navigation-item" text="Dashboard">
                <graphic>
                   <ImageView fx:id="b1_image" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -74,7 +75,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button fx:id="button_sidebar_add_food" mnemonicParsing="false" styleClass="navigation-item" text="Add Food" onAction="#openAddScene">
+            <Button fx:id="button_sidebar_add_food" mnemonicParsing="false" onAction="#openAddScene" styleClass="navigation-item" text="Add Food">
                <graphic>
                   <ImageView fx:id="b2_image" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -83,7 +84,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button fx:id="button_sidebar_expired" mnemonicParsing="false" styleClass="navigation-item" text="Expired" onAction="#openExpiredFoodScene">
+            <Button fx:id="button_sidebar_expired" mnemonicParsing="false" onAction="#openExpiredFoodScene" styleClass="navigation-item" text="Expired">
                <graphic>
                   <ImageView fx:id="b3_image" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -106,7 +107,7 @@
                <children>
                   <VBox alignment="BOTTOM_LEFT" maxHeight="1.7976931348623157E308" HBox.hgrow="ALWAYS">
                      <children>
-                        <Label fx:id="label_header_super" styleClass="eyebrow" text="NEW ITEM" />
+                        <Label fx:id="label_header_super" styleClass="eyebrow" text="New Item" />
                         <Label fx:id="label_header_main" styleClass="page-title" text="Add Food" />
                      </children>
                   </VBox>
@@ -126,7 +127,7 @@
                         <VBox prefHeight="33.0" prefWidth="43.0" HBox.hgrow="ALWAYS">
                            <children>
                               <Label text="Name" />
-                              <TextField fx:id="nameField" styleClass="search-bar" promptText="e.g. Milk"/>
+                              <TextField fx:id="nameField" promptText="e.g. Milk" styleClass="search-bar" />
                            </children>
                         </VBox>
                         <VBox alignment="CENTER" prefHeight="52.0">
@@ -141,7 +142,7 @@
                         <VBox prefHeight="33.0" prefWidth="43.0" HBox.hgrow="ALWAYS">
                            <children>
                               <Label text="Quantity" />
-                              <TextField fx:id="quantityField" styleClass="search-bar" promptText="e.g. 2"/>
+                              <TextField fx:id="quantityField" promptText="e.g. 2" styleClass="search-bar" />
                            </children>
                         </VBox>
                         <VBox alignment="CENTER" prefHeight="52.0">
@@ -167,15 +168,16 @@
                         <VBox prefHeight="33.0" prefWidth="43.0" HBox.hgrow="ALWAYS">
                            <children>
                               <Label text="Notes" />
-                              <TextField fx:id="notesField" styleClass="search-bar" promptText="Optional"/>
+                              <TextField fx:id="notesField" promptText="Optional" styleClass="search-bar" />
                            </children>
                         </VBox>
                      </children>
                   </HBox>
+                  <Region VBox.vgrow="ALWAYS" />
                   <HBox alignment="CENTER_RIGHT" spacing="10.0">
                      <children>
-                        <Button fx:id="button_add1" alignment="CENTER" mnemonicParsing="false" styleClass="secondary-button" text="Save &amp; add another" onAction="#onSaveAndAddAnotherClick" />
-                        <Button fx:id="button_add2" alignment="CENTER" mnemonicParsing="false" styleClass="primary-button" text="Add Food" onAction="#onAddFoodClick">
+                        <Button fx:id="button_add1" alignment="CENTER" mnemonicParsing="false" onAction="#onSaveAndAddAnotherClick" styleClass="secondary-button" text="Save &amp; add another" />
+                        <Button fx:id="button_add2" alignment="CENTER" mnemonicParsing="false" onAction="#onAddFoodClick" styleClass="primary-button" text="Add Food">
                            <graphic>
                               <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
                                  <image>

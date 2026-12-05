@@ -19,30 +19,39 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import java.time.LocalDate;
+import java.time.format.TextStyle;
 import java.time.temporal.ChronoUnit;
 import java.util.Comparator;
 import java.time.LocalDate;
+import java.util.Locale;
 
+/**
+ * Controls the dashboard screen, including its date header, pantry count, and list of foods approaching their expiration dates.
+ */
 public class DashboardController extends Controller {
-//    private Stage stage;
-
+    /**
+     * Initializes the dashboard with the current date, pantry summary, and sorted list of foods expiring within the displayed date range.
+     */
     @FXML
     public void initialize() {
-
         System.out.println("DashboardController initialized!");
         PantryManager pm = PantryManager.getInstance();
         LocalDate today = LocalDate.now();
         LocalDate weekFromNow = today.plusDays(7);
+        label_header_super.setText(today.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.US) + ", " + today.getMonth().getDisplayName(TextStyle.FULL, Locale.US) + " " + today.getDayOfMonth());
 
         FilteredList<Food> expiring = new FilteredList<>(pm.getFoodPantryList(),
-                food -> food.getExpireDate() != null
-                    && !food.getExpireDate().isBefore(today)
-                    && !food.getExpireDate().isAfter(weekFromNow));
+                food -> food.getExpireDate() != null && food.getExpireDate().isBefore(today) || !food.getExpireDate().isAfter(weekFromNow));
 
         expiringList.setItems(new SortedList<>(expiring,
                 Comparator.comparing(Food::getExpireDate)));
 
         expiringList.setCellFactory(list -> new ListCell<>() {
+            /**
+             * Updates a dashboard list cell to display a food item's name, quantity, and expiration status.
+             * @param food the food value
+             * @param empty the empty value
+             */
             @Override
             protected void updateItem(Food food, boolean empty) {
                 super.updateItem(food, empty);
@@ -53,7 +62,8 @@ public class DashboardController extends Controller {
                 }
 
                 long days = ChronoUnit.DAYS.between(LocalDate.now(), food.getExpireDate());
-                String badgeText = days == 0 ? "Today" : days == 1 ? "Tomorrow" : "In " + days + " days";
+                String badgeText;
+                badgeText = days < 0 ? "Expired" : days == 0 ? "Today" : days == 1 ? "Tomorrow" : "In " + days + " days";
 
                 double q = food.getQuantity();
                 String qty = (q == Math.floor(q) ? String.valueOf((long) q) : String.valueOf(q))
@@ -76,10 +86,11 @@ public class DashboardController extends Controller {
                 setGraphic(row);
             }
         });
+        dashboard_detail_header.setText(pm.getFoodPantryList().size() + " Pantry items");
     }
 
     @FXML
-    private Label label_header_date;
+    private Label label_header_super;
 
     @FXML
     private Label label_header_sub;
@@ -95,9 +106,4 @@ public class DashboardController extends Controller {
 
     @FXML
     private ListView<Food> expiringList;
-
-//    public void setStage(Stage stage) {
-//        this.stage = stage;
-//    }
-
 }

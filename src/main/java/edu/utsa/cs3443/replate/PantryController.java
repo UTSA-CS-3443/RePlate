@@ -4,17 +4,23 @@ import edu.utsa.cs3443.replate.model.Food;
 import edu.utsa.cs3443.replate.model.PantryManager;
 
 import javafx.collections.ObservableList;
+import javafx.collections.ListChangeListener;
 import javafx.collections.transformation.FilteredList;
 import java.util.Comparator;
 
 import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.control.*;
 
 import java.io.IOException;
 
+/**
+ * Controls the pantry screen, displaying food items and applying text-search and category filters.
+ */
 public class PantryController extends Controller{
     private PantryManager pm;
     private ObservableList<Food> masterPantry;
@@ -28,25 +34,18 @@ public class PantryController extends Controller{
 
     @FXML
     private TextField searchBar;
-
     @FXML
     private Button allButton;
-
     @FXML
     private Button veggiesButton;
-
     @FXML
     private Button dairyButton;
-
     @FXML
     private Button proteinButton;
-
     @FXML
     private Button fruitButton;
-
     @FXML
     private Button grainsButton;
-
     @FXML
     private Button miscButton;
 
@@ -54,11 +53,16 @@ public class PantryController extends Controller{
     private Button sortDateButton;
 
 
-
+    /**
+     * Creates a pantry screen controller.
+     */
     public PantryController(){
         System.out.println("PantryController Instantiated");
     }
 
+    /**
+     * Loads the shared pantry data, configures the filtered list, and creates the reusable food-row cells.
+     */
     @FXML
     public void initialize() {
         pm = PantryManager.getInstance();
@@ -91,6 +95,11 @@ public class PantryController extends Controller{
                 }
             }
 
+            /**
+             * Updates a pantry list cell with the supplied food item, or clears the cell when it is empty.
+             * @param food the food value
+             * @param empty the empty value
+             */
             @Override
             protected void updateItem(Food food, boolean empty) {
 
@@ -111,11 +120,18 @@ public class PantryController extends Controller{
         });
     }
 
+    /**
+     * Opens the edit screen for the specified food item.
+     * @param food the food value
+     */
     private void openEditFood(Food food) {
         System.out.println("Editing: " + food.getName());
         openEditScene(food);
     }
 
+    /**
+     * Applies the current search text and selected category to the pantry list.
+     */
     private void applyFilters() {
         String searchText = searchBar.getText().trim().toLowerCase();
 
@@ -178,11 +194,17 @@ public class PantryController extends Controller{
         });
     }
 
+    /**
+     * Applies the search text currently entered in the search field.
+     */
     @FXML
     public void onSearchClick() {
         applyFilters();
     }
 
+    /**
+     * Selects the All category filter and refreshes the pantry list.
+     */
     @FXML
     public void onSortDateClick() {
         if (sortAscending) {
@@ -204,36 +226,54 @@ public class PantryController extends Controller{
         applyFilters();
     }
 
+    /**
+     * Selects the Vegetable category filter and refreshes the pantry list.
+     */
     @FXML public void onVeggieFilterClick() {
         selectedCategory = "Vegetable";
         updateFilterHighlight(veggiesButton);
         applyFilters();
     }
 
+    /**
+     * Selects the Dairy category filter and refreshes the pantry list.
+     */
     @FXML public void onDairyFilterClick() {
         selectedCategory = "Dairy";
         updateFilterHighlight(dairyButton);
         applyFilters();
     }
 
+    /**
+     * Selects the Protein category filter and refreshes the pantry list.
+     */
     @FXML public void onProteinFilterClick() {
         selectedCategory = "Protein";
         updateFilterHighlight(proteinButton);
         applyFilters();
     }
 
+    /**
+     * Selects the Fruit category filter and refreshes the pantry list.
+     */
     @FXML public void onFruitFilterClick() {
         selectedCategory = "Fruit";
         updateFilterHighlight(fruitButton);
         applyFilters();
     }
 
+    /**
+     * Selects the Grains category filter and refreshes the pantry list.
+     */
     @FXML public void onGrainsFilterClick() {
         selectedCategory = "Grains";
         updateFilterHighlight(grainsButton);
         applyFilters();
     }
 
+    /**
+     * Selects the Misc category filter and refreshes the pantry list.
+     */
     @FXML public void onMiscFilterClick() {
         selectedCategory = "Misc";
         updateFilterHighlight(miscButton);

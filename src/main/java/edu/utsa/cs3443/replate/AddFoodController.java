@@ -11,6 +11,12 @@ import javafx.scene.text.Text;
 
 import java.time.LocalDate;
 
+/**
+ * Controller for the Add Food screen. Lets the user enter a new food item,
+ * checks the input, and saves it to the pantry.
+ *
+ * @author Rudy
+ */
 public class AddFoodController extends Controller {
 
     private PantryManager pantryManager;
@@ -23,6 +29,10 @@ public class AddFoodController extends Controller {
     @FXML private DatePicker expireDatePicker;
     @FXML private TextField notesField;
 
+    /**
+     * Runs after the FXML loads. Gets the shared pantry and fills the
+     * category and unit dropdowns.
+     */
     @FXML
     public void initialize() {
         pantryManager = PantryManager.getInstance();
@@ -34,10 +44,18 @@ public class AddFoodController extends Controller {
         System.out.println("AddFoodController");
     }
 
+    /**
+     * Sets the pantry manager this screen saves food to.
+     *
+     * @param pantryManager the pantry manager to use
+     */
     public void setPantryManager(PantryManager pantryManager) {
         this.pantryManager = pantryManager;
     }
 
+    /**
+     * Saves the food and goes back to the dashboard if the input is valid.
+     */
     @FXML
     public void onAddFoodClick() {
         if (saveFood()) {
@@ -46,6 +64,9 @@ public class AddFoodController extends Controller {
         }
     }
 
+    /**
+     * Saves the food and clears the form so another item can be added.
+     */
     @FXML
     public void onSaveAndAddAnotherClick() {
         if (saveFood()) {
@@ -54,12 +75,21 @@ public class AddFoodController extends Controller {
         }
     }
 
+    /**
+     * Clears the form and goes back to the dashboard without saving.
+     */
     @FXML
     public void onCancelClick() {
         clearFields();
         openDashboardScene();
     }
 
+    /**
+     * Checks the form input, builds a new Food, and adds it to the pantry.
+     * Shows a warning if a field is missing or invalid.
+     *
+     * @return true if the food was saved, false otherwise
+     */
     private boolean saveFood() {
         String name = nameField.getText().trim();
         String category = categoryBox.getValue();
@@ -122,6 +152,12 @@ public class AddFoodController extends Controller {
         expireDatePicker.setValue(null);
     }
 
+
+    /**
+     * Shows a warning popup with the given message.
+     *
+     * @param message the message to show
+     */
     private void showError(String message) {
         Alert alert = new Alert(Alert.AlertType.WARNING);
         alert.setTitle("Missing info");
