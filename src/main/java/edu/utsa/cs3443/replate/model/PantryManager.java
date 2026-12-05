@@ -84,11 +84,18 @@ public class PantryManager {
      * @return the addFood result
      */
     public boolean addFood(Food food) {
-        if (food != null) {
-            foods.add(food);
-            saveDataToFile();
+        if (food == null) {
+            return false;
+        }
+
+        foods.add(food);
+
+        if (saveDataToFile()) {
             return true;
         }
+
+        // Remove the food if saving fails.
+        foods.remove(food);
         return false;
     }
 

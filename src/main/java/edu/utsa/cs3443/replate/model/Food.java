@@ -243,18 +243,31 @@ public class Food implements Conversion{
      * @param unit the unit value
      * @return the convertUnitToGram result
      */
+    @Override
     public double convertUnitToGram(double quantity, String unit) {
-        if (unit.equalsIgnoreCase("ounce")) {
-            return quantity * 28.35;
-        }
-        else if (unit.equalsIgnoreCase("pounds")) {
-            return quantity * 453.59;
-        }
-        else if (unit.equalsIgnoreCase("grams")){
-            return quantity;
-        }
-        else {
+
+        if (unit == null) {
             return 0.0;
+        }
+
+        switch (unit.toLowerCase()) {
+            case "oz":
+            case "ounce":
+            case "ounces":
+                return quantity * 28.35;
+
+            case "lb":
+            case "pound":
+            case "pounds":
+                return quantity * 453.59;
+
+            case "g":
+            case "gram":
+            case "grams":
+                return quantity;
+
+            default:
+                return 0.0;
         }
     }
 }
