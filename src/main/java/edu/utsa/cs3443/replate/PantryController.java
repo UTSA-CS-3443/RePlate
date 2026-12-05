@@ -19,14 +19,22 @@ import javafx.scene.control.*;
 import java.io.IOException;
 
 /**
- * Controls the pantry screen, displaying food items and applying text-search and category filters.
+ * Controls the pantry screen of the RePlate application.
+ * Displays food items from the shared pantry, filters items by name and
+ * category, sorts items by expiration date, and provides access to the edit screen.
  */
 public class PantryController extends Controller{
+    /** The shared pantry manager that provides access to food items. */
     private PantryManager pm;
+    /** The complete observable list of pantry items. */
     private ObservableList<Food> masterPantry;
+    /** The pantry items matching the current search and category filters. */
     private FilteredList<Food> filteredPantry;
+    /** The filtered pantry items in the selected sort order. */
     private SortedList<Food> sortedPantry;
+    /** Indicates whether the next sort action will use ascending order. */
     private boolean sortAscending = true;
+    /** The currently selected food category filter. */
     private String selectedCategory = "All";
 
     @FXML
@@ -61,7 +69,9 @@ public class PantryController extends Controller{
     }
 
     /**
-     * Loads the shared pantry data, configures the filtered list, and creates the reusable food-row cells.
+     * Initializes the pantry screen after its FXML elements have been loaded.
+     * Retrieves the shared pantry data, configures the filtered and sorted lists,
+     * highlights the All category button, and creates reusable food-row cells.
      */
     @FXML
     public void initialize() {
@@ -97,8 +107,8 @@ public class PantryController extends Controller{
 
             /**
              * Updates a pantry list cell with the supplied food item, or clears the cell when it is empty.
-             * @param food the food value
-             * @param empty the empty value
+             * @param food the food item to display in the cell
+             * @param empty true if the cell is empty; false otherwise
              */
             @Override
             protected void updateItem(Food food, boolean empty) {
@@ -122,7 +132,7 @@ public class PantryController extends Controller{
 
     /**
      * Opens the edit screen for the specified food item.
-     * @param food the food value
+     * @param food the selected food item to edit
      */
     private void openEditFood(Food food) {
         System.out.println("Editing: " + food.getName());
@@ -130,7 +140,9 @@ public class PantryController extends Controller{
     }
 
     /**
-     * Applies the current search text and selected category to the pantry list.
+     * Filters the pantry list using the current search text and selected category.
+     * Food names are matched without regard to case. Only items that satisfy
+     * both the search and category conditions are displayed.
      */
     private void applyFilters() {
         String searchText = searchBar.getText().trim().toLowerCase();
@@ -143,8 +155,8 @@ public class PantryController extends Controller{
 
             boolean matchesSearch =
                     searchText.isEmpty() ||
-                    (food.getName() != null &&
-                    food.getName().toLowerCase().contains(searchText));
+                            (food.getName() != null &&
+                                    food.getName().toLowerCase().contains(searchText));
 
             boolean matchesCategory = false;
 
@@ -159,15 +171,15 @@ public class PantryController extends Controller{
             }
             else if (selectedCategory.equals("Vegetable")) {
                 matchesCategory = category.equalsIgnoreCase("Vegetable") ||
-                category.equalsIgnoreCase("Vegetables");
+                        category.equalsIgnoreCase("Vegetables");
             }
             else if (selectedCategory.equals("Fruit")) {
                 matchesCategory = category.equalsIgnoreCase(("Fruit")) ||
-                category.equalsIgnoreCase("Fruits");
+                        category.equalsIgnoreCase("Fruits");
             }
             else if (selectedCategory.equals("Protein")) {
                 matchesCategory = category.equalsIgnoreCase("Protein") ||
-                category.equalsIgnoreCase("Meat");
+                        category.equalsIgnoreCase("Meat");
             }
             else if (selectedCategory.equals("Grains")) {
                 matchesCategory = category.equalsIgnoreCase("Grains") ||
@@ -195,7 +207,8 @@ public class PantryController extends Controller{
     }
 
     /**
-     * Applies the search text currently entered in the search field.
+     * Handles the search button action by applying the current search text
+     * and selected category to the pantry list.
      */
     @FXML
     public void onSearchClick() {
@@ -203,7 +216,9 @@ public class PantryController extends Controller{
     }
 
     /**
-     * Selects the All category filter and refreshes the pantry list.
+     * Sorts the pantry items by expiration date.
+     * Alternates between ascending and descending order and updates the
+     * arrow displayed on the sort button.
      */
     @FXML
     public void onSortDateClick() {
@@ -219,6 +234,10 @@ public class PantryController extends Controller{
         sortAscending = !sortAscending;
     }
 
+    /**
+     * Selects the All category filter, updates the active button highlight,
+     * and displays items that match the current search text in any category.
+     */
     @FXML
     public void onAllFilterClick() {
         selectedCategory = "All";
@@ -280,6 +299,12 @@ public class PantryController extends Controller{
         applyFilters();
     }
 
+    /**
+     * Updates the CSS style classes of the category filter buttons.
+     * Highlights the selected button and marks all other filter buttons as inactive.
+     *
+     * @param selectedButton the category button to highlight as active
+     */
     private void updateFilterHighlight(Button selectedButton) {
         Button[] filterButtons = {
                 allButton,
